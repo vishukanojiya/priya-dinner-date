@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Dinner Date Invitation for Priya Kanojiya</title>
+  <meta name="description" content="A special, private candlelit dinner date invitation crafted exclusively for Priya Kanojiya." />
+  <meta property="og:title" content="For Priya Kanojiya — A Dinner Date Invitation" />
+  <meta property="og:description" content="One table, warm candlelight, great food, and only one right answer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vishukanojiya.github.io/priya-dinner-date/" />
+  <meta property="og:image" content="https://vishukanojiya.github.io/priya-dinner-date/assets/dinner-hero.jpg" />
+  <meta name="theme-color" content="#6B1F2E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FDF8F3'/%3E%3Cpath d='M32 52s-18-11.2-22.4-22.2C6.4 21.8 11.4 14 19.6 14c5.1 0 9.4 2.9 12.4 7.4C35 16.9 39.3 14 44.4 14 52.6 14 57.6 21.8 54.4 29.8 50 40.8 32 52 32 52z' fill='%236B1F2E'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- Decorative subtle ambient corner flourishes -->
+    <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+    <!-- VIEW 1: THE PROPOSAL INVITATION -->
+    <section id="proposal-view" class="stationery-card is-active" aria-labelledby="proposal-heading">
+      <div class="card-inner-frame">
+        <header class="invitation-header">
+          <p class="eyebrow">A Private Evening Invitation</p>
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <svg class="ornament-diamond" viewBox="0 0 24 24" width="12" height="12">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="currentColor" />
+            </svg>
+            <span class="ornament-line"></span>
+          </div>
+        </header>
+
+        <figure class="hero-artwork">
+          <div class="hero-mat">
+            <img
+              src="assets/dinner-hero.jpg"
+              alt="A romantic candlelit dinner table for two on a warm twilight terrace with blush and burgundy roses"
+              width="1152"
+              height="864"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="hero-caption">Table for Two &middot; Candlelight &amp; Good Conversation</figcaption>
+        </figure>
+
+        <div class="invitation-copy">
+          <p class="salutation">Dearest <strong>Priya Kanojiya</strong>,</p>
+          <h1 id="proposal-heading" class="proposal-title">
+            Will you go on a dinner date with me?
+          </h1>
+          <p class="proposal-note">
+            No chores, no rush, no screens—just you, me, warm candlelight, and your favorite food.
+            One table is already waiting for the most wonderful wife.
+          </p>
+        </div>
+
+        <div class="decision-arena" id="decision-arena" aria-label="Respond to dinner invitation">
+          <div class="button-row" id="button-row">
+            <button type="button" id="btn-yes" class="btn btn-yes">
+              <span class="btn-icon" aria-hidden="true">&hearts;</span>
+              <span>Yes, I'd love to!</span>
+            </button>
+
+            <button type="button" id="btn-no" class="btn btn-no" aria-label="No (good luck clicking this)">
+              No
+            </button>
+          </div>
+        </div>
+
+        <div class="playful-feedback" aria-live="polite">
+          <p id="teaser-message" class="teaser-message">Hint: There is really only one right answer tonight.</p>
+          <p id="attempt-counter" class="attempt-counter" hidden></p>
+        </div>
+
+        <footer class="invitation-footer">
+          <span class="wax-monogram" aria-hidden="true">P</span>
+          <p class="footer-note">Reserved exclusively for Priya Kanojiya</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CELEBRATION & INTERACTIVE DINNER TICKET -->
+    <section id="accepted-view" class="stationery-card is-hidden" aria-labelledby="accepted-heading" hidden>
+      <div class="card-inner-frame">
+        <header class="accepted-header">
+          <p class="eyebrow">RSVP Confirmed &middot; She Said Yes</p>
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <svg class="ornament-diamond" viewBox="0 0 24 24" width="12" height="12">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="currentColor" />
+            </svg>
+            <span class="ornament-line"></span>
+          </div>
+
+          <div class="roses-illustration">
+            <img
+              src="assets/roses-keepsake.jpg"
+              alt="Delicate watercolor bouquet of blush pink garden roses tied with a champagne silk ribbon"
+              width="760"
+              height="760"
+              loading="eager"
+            />
+          </div>
+
+          <h2 id="accepted-heading" class="accepted-title">It's a Date, Priya!</h2>
+          <p id="accepted-subtitle" class="accepted-subtitle">
+            Best decision of the evening. Now let's make it completely yours—pick the vibe below.
+          </p>
+        </header>
+
+        <!-- Preference Controls -->
+        <div class="preferences-panel">
+          <div class="pref-group">
+            <span class="pref-label" id="cuisine-label">What are you craving?</span>
+            <div class="choice-grid" role="group" aria-labelledby="cuisine-label">
+              <button type="button" class="choice-chip is-selected" data-group="cuisine" data-value="Indian Fine Dining">Indian Fine Dining</button>
+              <button type="button" class="choice-chip" data-group="cuisine" data-value="Italian Candlelight">Italian</button>
+              <button type="button" class="choice-chip" data-group="cuisine" data-value="Pan-Asian">Pan-Asian</button>
+              <button type="button" class="choice-chip" data-group="cuisine" data-value="Cozy Rooftop Café">Rooftop Café</button>
+              <button type="button" class="choice-chip" data-group="cuisine" data-value="Surprise Me">Surprise Me</button>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <span class="pref-label" id="time-label">When should I pick you up?</span>
+            <div class="choice-grid" role="group" aria-labelledby="time-label">
+              <button type="button" class="choice-chip is-selected" data-group="slot" data-value="Tonight · 8:00 PM">Tonight &middot; 8:00 PM</button>
+              <button type="button" class="choice-chip" data-group="slot" data-value="This Friday · 8:00 PM">This Friday &middot; 8:00 PM</button>
+              <button type="button" class="choice-chip" data-group="slot" data-value="This Saturday · 8:00 PM">This Saturday &middot; 8:00 PM</button>
+              <button type="button" class="choice-chip" data-group="slot" data-value="Whenever You Say">Whenever You Say</button>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <label for="sweet-note-input" class="pref-label">Any dessert wish or special request? <span class="optional-tag">(optional)</span></label>
+            <input
+              type="text"
+              id="sweet-note-input"
+              class="note-input"
+              maxlength="90"
+              placeholder="e.g., Gulab jamun, window seat, long drive after…"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Official Keepsake Ticket -->
+        <article class="dinner-ticket" id="dinner-ticket" aria-label="Official dinner date reservation pass">
+          <div class="ticket-main">
+            <div class="ticket-top-row">
+              <span class="ticket-kicker">Official Date Pass</span>
+              <span class="ticket-code">NO. PK-DATE-01</span>
+            </div>
+
+            <div class="ticket-guest">
+              <span class="ticket-field-label">Honored Guest</span>
+              <span class="ticket-guest-name">Priya Kanojiya</span>
+            </div>
+
+            <dl class="ticket-details">
+              <div class="ticket-detail">
+                <dt>Cuisine</dt>
+                <dd id="ticket-cuisine">Indian Fine Dining</dd>
+              </div>
+              <div class="ticket-detail">
+                <dt>Evening</dt>
+                <dd id="ticket-slot">Tonight &middot; 8:00 PM</dd>
+              </div>
+              <div class="ticket-detail ticket-detail--wide" id="ticket-note-row" hidden>
+                <dt>Special Request</dt>
+                <dd id="ticket-note"></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="ticket-perforation" aria-hidden="true">
+            <span class="ticket-notch ticket-notch--left"></span>
+            <span class="ticket-dash"></span>
+            <span class="ticket-notch ticket-notch--right"></span>
+          </div>
+
+          <div class="ticket-stub">
+            <span class="ticket-stub-label">Dress Code</span>
+            <span class="ticket-stub-value">Your gorgeous smile</span>
+            <span class="ticket-stamp" aria-hidden="true">Admit One &bull; Loved</span>
+          </div>
+        </article>
+
+        <!-- Actions -->
+        <div class="accepted-actions">
+          <button type="button" id="btn-copy-reply" class="btn btn-yes btn-action">
+            <span aria-hidden="true">&#10022;</span>
+            <span id="copy-btn-label">Copy Confirmation Reply</span>
+          </button>
+
+          <button type="button" id="btn-calendar" class="btn btn-outline btn-action">
+            <span>Add to Calendar (.ics)</span>
+          </button>
+        </div>
+
+        <p id="status-toast" class="status-toast" role="status" aria-live="polite"></p>
+
+        <div class="replay-wrap">
+          <button type="button" id="btn-replay" class="btn-text-link">
+            &larr; Replay the invitation
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
