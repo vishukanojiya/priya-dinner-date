@@ -8,7 +8,7 @@ A romantic, interactive dinner date proposal web app crafted exclusively for **P
 - **Playful "Can't Say No" interaction** on both desktop (mouse hover) and mobile (touch):
   - The **No** button playfully dodges away while keeping clear of the **Yes** button and viewport bounds.
   - Shows witty, loving messages as attempts climb and gently grows the **Yes** button.
-  - After 6 attempts, **No** transforms into **"Okay fine, YES!"**.
+  - **No** keeps dodging infinitely until she clicks **Yes, I'd love to!**.
 - **Celebration & Keepsake Date Pass**:
   - Custom canvas burst of blush rose petals, burgundy hearts, and antique gold confetti.
   - Interactive vibe picker for **cuisine**, **evening slot**, and a **special request note**.

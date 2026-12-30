@@ -13,10 +13,10 @@
     "Plot twist: “No” is out of service tonight.",
     "I think you meant the burgundy button.",
     `Still chasing No? You're cute when you're stubborn, ${FIRST_NAME}.`,
-    "Okay fine, I fixed that button for you…"
+    "I can do this all night—only Yes works!",
+    "Nope, still not letting you click No!",
+    "My heart (and this button) only accepts Yes."
   ];
-
-  const MAX_DODGES_BEFORE_CONVERT = 6;
 
   // DOM References
   const proposalView = document.getElementById("proposal-view");
@@ -44,7 +44,6 @@
 
   // State
   let dodgeCount = 0;
-  let noConvertedToYes = false;
   let lastDodgeAt = 0;
   let toastTimer = null;
 
@@ -55,7 +54,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     Playful "No" Button Dodge Mechanics
+     Playful Infinite "No" Button Dodge Mechanics
      ------------------------------------------------------------------------ */
 
   function setTeaser(text) {
@@ -72,12 +71,8 @@
       return;
     }
     attemptCounter.hidden = false;
-    if (noConvertedToYes) {
-      attemptCounter.textContent = `“No” officially retired after ${dodgeCount} tries`;
-    } else {
-      const label = dodgeCount === 1 ? "attempt" : "attempts";
-      attemptCounter.textContent = `Playful “No” ${label}: ${dodgeCount}`;
-    }
+    const label = dodgeCount === 1 ? "attempt" : "attempts";
+    attemptCounter.textContent = `Playful “No” ${label}: ${dodgeCount}`;
   }
 
   function getSafePosition(pointerX, pointerY) {
@@ -139,39 +134,17 @@
     };
   }
 
-  function convertNoIntoYes() {
-    noConvertedToYes = true;
-    btnYes.style.setProperty("--yes-scale", "1");
-    btnYes.style.transform = "scale(1)";
-    btnNo.classList.remove("is-roaming");
-    btnNo.classList.add("is-converted");
-    btnNo.style.left = "";
-    btnNo.style.top = "";
-    btnNo.style.transform = "scale(1)";
-    btnNo.setAttribute("aria-label", "Okay fine, yes to the dinner date!");
-    btnNo.innerHTML = `<span class="btn-icon" aria-hidden="true">&hearts;</span><span>Okay fine, YES!</span>`;
-    setTeaser(TEASER_MESSAGES[TEASER_MESSAGES.length - 1]);
-    updateAttemptCounter();
-  }
-
   function dodgeNoButton(event) {
-    if (noConvertedToYes) return;
-
     const now = performance.now();
-    if (now - lastDodgeAt < 110) return;
+    if (now - lastDodgeAt < 90) return;
     lastDodgeAt = now;
 
     dodgeCount += 1;
 
-    // Gentle Yes button confidence boost
+    // Gentle Yes button confidence boost (capped so layout stays clean)
     const yesScale = Math.min(1.22, 1 + dodgeCount * 0.036);
     btnYes.style.setProperty("--yes-scale", yesScale.toFixed(3));
     btnYes.style.transform = `scale(${yesScale.toFixed(3)})`;
-
-    if (dodgeCount >= MAX_DODGES_BEFORE_CONVERT) {
-      convertNoIntoYes();
-      return;
-    }
 
     // Switch to roaming position inside arena on first dodge
     if (!btnNo.classList.contains("is-roaming")) {
@@ -187,13 +160,13 @@
     const pointerY = event?.clientY ?? event?.touches?.[0]?.clientY;
 
     const nextPos = getSafePosition(pointerX, pointerY);
-    const noScale = Math.max(0.76, 1 - dodgeCount * 0.042);
+    const noScale = Math.max(0.78, 1 - dodgeCount * 0.036);
 
     btnNo.style.left = `${nextPos.left}px`;
     btnNo.style.top = `${nextPos.top}px`;
     btnNo.style.transform = `scale(${noScale.toFixed(3)})`;
 
-    const msgIndex = (dodgeCount - 1) % (TEASER_MESSAGES.length - 1);
+    const msgIndex = (dodgeCount - 1) % TEASER_MESSAGES.length;
     setTeaser(TEASER_MESSAGES[msgIndex]);
     updateAttemptCounter();
   }
@@ -209,20 +182,14 @@
   btnNo.addEventListener(
     "touchstart",
     (event) => {
-      if (!noConvertedToYes) {
-        event.preventDefault();
-        dodgeNoButton(event);
-      }
+      event.preventDefault();
+      dodgeNoButton(event);
     },
     { passive: false }
   );
 
-  // Intercept any click / keyboard activation on "No"
+  // Intercept any click / keyboard activation on "No" indefinitely
   btnNo.addEventListener("click", (event) => {
-    if (noConvertedToYes) {
-      acceptDateProposal();
-      return;
-    }
     event.preventDefault();
     dodgeNoButton(event);
   });
@@ -230,7 +197,7 @@
   // Keep roaming button safely inside arena on window resize
   window.addEventListener("resize", () => {
     resizeCanvas();
-    if (btnNo.classList.contains("is-roaming") && !noConvertedToYes) {
+    if (btnNo.classList.contains("is-roaming")) {
       const nextPos = getSafePosition();
       btnNo.style.left = `${nextPos.left}px`;
       btnNo.style.top = `${nextPos.top}px`;
@@ -245,7 +212,7 @@
     if (dodgeCount === 0) {
       acceptedSubtitle.textContent =
         "Straight to Yes on the very first try! Pick how you'd like our evening to unfold.";
-    } else if (noConvertedToYes) {
+    } else if (dodgeCount >= 5) {
       acceptedSubtitle.textContent = `After ${dodgeCount} adorable attempts to resist, we both know Yes was inevitable. Now pick the vibe below!`;
     } else {
       acceptedSubtitle.textContent =
@@ -268,8 +235,7 @@
 
   function resetProposal() {
     dodgeCount = 0;
-    noConvertedToYes = false;
-    btnNo.classList.remove("is-roaming", "is-converted");
+    btnNo.classList.remove("is-roaming");
     btnNo.style.left = "";
     btnNo.style.top = "";
     btnNo.style.transform = "";

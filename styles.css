@@ -365,17 +365,6 @@ body {
     border-color 0.28s ease;
 }
 
-.btn-no.is-converted {
-  background-color: var(--burgundy);
-  color: #FFFBF7;
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: var(--shadow-btn);
-}
-
-.btn-no.is-converted:hover {
-  background-color: var(--burgundy-light);
-}
-
 .btn-outline {
   background-color: #FFFDFB;
   color: var(--burgundy);
